@@ -1,6 +1,13 @@
 #include "LootBag.h"
 #include <iostream>
 
+int previewFirst(LootBag t_bag)
+{
+	t_bag.setSlot(0, 99);
+	return t_bag.slotValue(0);
+}
+
+
 int main()
 {
 	std::cout << std::boolalpha;
@@ -42,6 +49,36 @@ int main()
 		std::cout << "Source middle: " << source.slotValue(1) << '\n';
 		std::cout << "Copy middle: " << copied.slotValue(1) << '\n';
 		std::cout << "Independent storage: " << (source.data() != copied.data()) << '\n';
+	}
+
+	{
+		std::cout << "Chained assignment\n";
+		LootBag a{ 1 };
+		LootBag b{ 2 };
+		LootBag c{ 3 };
+		c.setSlot(0, 88);
+		a = b = c;
+		std::cout << "A first: " << a.slotValue(0) << '\n';
+		std::cout << "B first: " << b.slotValue(0) << '\n';
+		std::cout << "C first: " << c.slotValue(0) << '\n';
+		bool allIndependent = (a.data() != b.data()) && (b.data() != c.data()) && (a.data() != c.data());
+		std::cout << "All independent: " << allIndependent << '\n';
+	}
+
+	{
+		std::cout << "By-value preview\n";
+		LootBag original{ 1 };
+		original.setSlot(0, 7);
+		int preview = previewFirst(original);
+		std::cout << "Preview: " << preview << '\n';
+		std::cout << "Original: " << original.slotValue(0) << '\n';
+	}
+
+	{
+		std::cout << "Empty bag\n";
+		LootBag empty{ 0 };
+		std::cout << "Count: " << empty.slotCount() << '\n';
+		std::cout << "No allocation: " << (empty.data() == nullptr) << '\n';
 	}
 
 	return 0;

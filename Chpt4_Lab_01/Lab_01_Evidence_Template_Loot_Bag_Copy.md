@@ -122,32 +122,59 @@ Why does the copy constructor not release an old destination array? there is no 
 
 ## 07 · Chaining and a copied function parameter
 
-For `a = b = c;`, which assignment is evaluated first? [complete]
+For `a = b = c;`, which assignment is evaluated first? b = c
 
 After c's first slot has been set to 88:
 
-- a slot 0: [complete]
-- b slot 0: [complete]
-- c slot 0: [complete]
-- All three independent: [true / false]
+- a slot 0: 88
+- b slot 0: 88
+- c slot 0: 88
+- All three independent: true
 
 For `previewFirst(LootBag t_bag)`:
 
-- The returned preview value is: [complete]
-- The caller's unchanged original value is: [complete]
-- Why do the values differ? [one sentence]
+- The returned preview value is: 99
+- The caller's unchanged original value is: 7
+- Why do the values differ? because the parameter is passed by value so the copy constructor gives the function its own independent storage
 
 ## 08 · Final console output
 
 Paste the program's final output below. You may omit the earlier duplicate run outputs and include only the final run.
 
 ```text
-[paste final output here]
+Loot bag copy lab
+Basic Bag
+Count: 3
+First: 10
+Last: 30
+Middle changed: true
+Middle: 45
+Deep assignment
+Source: 77
+Target: 9
+Independent storage: true
+Self Assignment
+Target still: 9
+Copy constructor
+Source middle: 20
+Copy middle: 5
+Independent storage: true
+Chained assignment
+A first: 88
+B first: 88
+C first: 88
+All independent: true
+By-value preview
+Preview: 99
+Original: 7
+Empty bag
+Count: 0
+No allocation: true
 ```
 
-Does your output match the published lab transcript? [yes / no]
+Does your output match the published lab transcript? yes
 
-If no, record what still differs: [complete / not applicable]
+If no, record what still differs: not applicable
 
 ## Short understanding check
 
@@ -155,37 +182,37 @@ Answer each in one or two sentences.
 
 **1.** Why does copying an owning raw pointer's address not count as a deep copy?
 
-[complete]
+Copying an owning pointers address only copies where it points and not the data that is there
 
 **2.** What distinguishes a copy constructor from a copy assignment operator?
 
-[complete]
+A copy constructor builds a new object. copy assignment replaces an objects state
 
 **3.** What does `return *this;` return in the assignment function?
 
-[complete]
+returns a reference to the object that was assigned into it
 
 **4.** Why might a `std::vector<int>` remove the need for a handwritten destructor and copy operations in a new class?
 
-[complete]
+manages its own allocation including deep copying and automatic
 
 ## One problem I fixed (only if applicable)
 
-What went wrong? [complete / no problem recorded]
+What went wrong? I changed the wrong function to const& other and then modified the wrong function
 
-What did you change? [complete / not applicable]
+What did you change? changed the function I altered incorrectly and made the change to the right one
 
-What happened after rebuilding? [complete / not applicable]
+What happened after rebuilding? It compiled and didn't return any issues
 
 Do not invent an error if you did not encounter one.
 
 ## Optional stretch — `resize()`
 
-Only if attempted: [not attempted / partly working / complete]
+Only if attempted: not attempted as time was short
 
 If attempted, record the state after growing from 2 to 4 slots, then shrinking to 1 slot, and after rejecting a length of 6:
 
-[complete / not attempted]
+not attempted
 
 ## Final checklist
 
@@ -201,4 +228,4 @@ If attempted, record the state after growing from 2 to 4 slots, then shrinking t
 - [ ] My final console output matches the published output.
 - [ ] I restored temporary edits and saved my working project.
 
-One ownership rule I can now explain without copying the brief: [complete]
+One ownership rule I can now explain without copying the brief: When assigning data to an object that owns a resource already you shpuld prepare the replacement fully before touching the state of the object currently existing. You should also only release it once the replacement is ready. Then the object is never left in a half state and wont return errors.
