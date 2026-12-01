@@ -57,12 +57,12 @@ What does `data()` return, and who releases that storage? a read-only borrowed p
 
 Imagine `left` owned allocation X and `right` owned allocation Y, then compiler-generated member-wise assignment copied `right` into `left`.
 
-- After the hypothetical assignment, what array does `left` point to? [complete]
-- What array does `right` point to? [complete]
-- What happened to X? [complete]
-- Why could destruction later be unsafe? [one or two sentences]
+- After the hypothetical assignment, what array does `left` point to? Y
+- What array does `right` point to? Y
+- What happened to X? it is leaked
+- Why could destruction later be unsafe? Both left and right now both think they own Y. When each object destructor runs, delete[] now fires twice on the same pointer and it is undefined behaviour
 
-Why is a borrowed pointer different from a second owner? [one sentence]
+Why is a borrowed pointer different from a second owner? A borrowed pointer never calls delete on what it points to. The owner should be responsible
 
 ## 04 · Deep-copy assignment
 
