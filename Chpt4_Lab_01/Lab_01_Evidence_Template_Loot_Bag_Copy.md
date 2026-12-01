@@ -68,51 +68,57 @@ Why is a borrowed pointer different from a second owner? A borrowed pointer neve
 
 Before running, predict the result after `target = source;` followed by changing target slot 0:
 
-- Source slot 0: [complete]
-- Target slot 0: [complete]
-- Do the two live, non-empty `data()` pointers differ? [yes / no]
+- Source slot 0: 77
+- Target slot 0: 9
+- Do the two live, non-empty `data()` pointers differ? yes
 
 Actual output:
 
 ```text
-[paste the Deep assignment section here]
+Deep assignment
+Source: 77
+Target: 9
+Independent storage: true
 ```
 
 Complete the four stages of your assignment implementation:
 
-1. **Check:** [complete]
-2. **Prepare:** [complete]
-3. **Copy:** [complete]
-4. **Commit:** [complete]
+1. **Check:** Compare this with &t_other, if they are the same object, return straight away without changing something
+2. **Prepare:** Allocate a new array and sore in a loccal pointer.
+3. **Copy:** Copy each of the sources value into the new local array
+4. **Commit:** now delete the old m_slots array and point m_slots at the new array, then update m_slotCount;
 
-Why is the old destination allocation kept alive during preparation? [one sentence]
+Why is the old destination allocation kept alive during preparation? So if the new allocation fails, the object is left in its origina state which is valid rather than being half destroyed.
 
 ## 05 · Self-assignment
 
 In `target = *alias;`, the pointer `alias` already refers to `target`.
 
-- Predicted target slot 0: [complete]
-- Actual target slot 0: [complete]
+- Predicted target slot 0: 9
+- Actual target slot 0: 9
 
-What are the expressions used to identify self-assignment? [complete]
+What are the expressions used to identify self-assignment? this compared with &t_other
 
 ## 06 · Copy construction
 
-In `LootBag copied = source;`, is the destination being **created** or **assigned to**? [complete]
+In `LootBag copied = source;`, is the destination being **created** or **assigned to**? copied is being created
 
 Predict, then record the two second-slot values after changing only the copy:
 
-- Original: [complete]
-- Copy: [complete]
-- Independent storage check: [true / false]
+- Original: 20
+- Copy: 5
+- Independent storage check: true
 
 Actual output:
 
 ```text
-[paste the Copy construction section here]
+Copy constructor
+Source middle: 20
+Copy middle: 5
+Independent storage: true
 ```
 
-Why does the copy constructor not release an old destination array? [one sentence]
+Why does the copy constructor not release an old destination array? there is no old destination, the object is new so there nothing to free
 
 ## 07 · Chaining and a copied function parameter
 
