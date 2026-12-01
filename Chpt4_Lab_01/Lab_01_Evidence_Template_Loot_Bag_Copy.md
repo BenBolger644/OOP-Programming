@@ -1,11 +1,11 @@
 # Chapters 4–5 · Practical Lab 01 · Evidence
 ## Loot bag copy console
 
-Student identifier: [complete]
+Student identifier: c00324085
 
-Date (YYYY-MM-DD): [complete]
+Date (YYYY-MM-DD): 01/12/2026
 
-Visual Studio version: [complete]
+Visual Studio version: v145
 
 Repository link (if used): [complete / not used]
 
@@ -33,20 +33,25 @@ If the first build failed, what did you fix? [one sentence / not applicable]
 
 For `LootBag bag{3}`, predict the starting values before running:
 
-- Slot count: [complete]
-- Slot 0: [complete]
-- Slot 2: [complete]
-- Slot 1 after `setSlot(1, 45)`: [complete]
+- Slot count: 3
+- Slot 0: 10
+- Slot 2: 30
+- Slot 1 after `setSlot(1, 45)`: 45
 
 Observed **Basic bag** output:
 
 ```text
-[paste the Basic bag section here]
+Basic bag
+Count: 3
+First: 10
+Last: 30
+Middle changed: true
+Middle: 45
 ```
 
-Why does the destructor use `delete[]` instead of `delete`? [one sentence]
+Why does the destructor use `delete[]` instead of `delete`? becayse the array was allocated with new int[]. Using a plain delete on an array is undefined behaviour
 
-What does `data()` return, and who releases that storage? [one or two sentences]
+What does `data()` return, and who releases that storage? a read-only borrowed pointer to the internal array. The LootBag still ownsd and release in the destructor
 
 ## 03 · Shallow-copy thought experiment (do not execute)
 
